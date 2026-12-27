@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero latent weights and zero entries in the stochastic map are allowed. A latent triangle gives one latent label per nonempty output support, while a two-edge path or one edge produces a bipartite output support graph.",
+      "clause": "theorem-12",
+      "conclusion": "If the table were realized, its zero diagonal would force each output support to be independent in the graph of positive latent weights. The table has a four-clique on 0,1,2,3, which the three latent labels cannot produce.",
+      "definitions": "The quantum trace uses the same projected effect family on both factors. The real part is appropriate since the two operators in the trace product are positive semidefinite and the trace is real.",
+      "dependencies": "Symmetrizing the latent law leaves the symmetric target unchanged. Its diagonal vanishes by Equation 42, and the positive support argument then supplies the last algebraic step of the source proof.",
+      "hypotheses": "The positive semidefinite, unit-trace input and the trace-one orthogonal projectors make a normalized classical latent law by taking the joint projective outcome probabilities.",
+      "nonvacuity": "The standard computational-basis PVM and a pure or maximally mixed input are valid inputs. The result excludes the prescribed output even though common single-PVM experiments exist.",
+      "quantifiers": "The submitted target quantifies all complex two-qutrit density matrices, one common three-outcome rank-one PVM, one common column-stochastic map and every labeled output pair.",
+      "scope_and_credit": "The exclusion belongs to Rout, Bhattacharya and Horodecki, Theorem 12 on PDF pages 27–28. Definition 1 on page 4 fixes the class to classical postprocessing of one PVM.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59f006d897a61558a93f575257bb10c08310d3d8f841b7347af2614e026910bc",
+  "repository": "lean4human/L4H-20261227-141143-CAB4-NoiselessExclusionForIdenticalQutritMeasurements",
+  "reviewer_operation": "site-review-pbW4eLMNBc4omUEpVXjEL6j2lf-SGsAXGM4Xae3FRHs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The submitted target quantifies all complex two-qutrit density matrices, one common three-outcome rank-one PVM, one common column-stochastic map and every labeled output pair. The quantum trace uses the same projected effect family on both factors. The real part is appropriate since the two operators in the trace product are positive semidefinite and the trace is real. The positive semidefinite, unit-trace input and the trace-one orthogonal projectors make a normalized classical latent law by taking the joint projective outcome probabilities. If the table were realized, its zero diagonal would force each output support to be independent in the graph of positive latent weights. The table has a four-clique on 0,1,2,3, which the three latent labels cannot produce. Zero latent weights and zero entries in the stochastic map are allowed. A latent triangle gives one latent label per nonempty output support, while a two-edge path or one edge produces a bipartite output support graph. The standard computational-basis PVM and a pure or maximally mixed input are valid inputs. The result excludes the prescribed output even though common single-PVM experiments exist. Symmetrizing the latent law leaves the symmetric target unchanged. Its diagonal vanishes by Equation 42, and the positive support argument then supplies the last algebraic step of the source proof. The exclusion belongs to Rout, Bhattacharya and Horodecki, Theorem 12 on PDF pages 27–28. Definition 1 on page 4 fixes the class to classical postprocessing of one PVM.",
+  "source_digest": "16cb36270e35ca476d796b5051e02750d0dced8735fe21f5b81d5588fcd52c95",
+  "target_id": "proposition"
+}

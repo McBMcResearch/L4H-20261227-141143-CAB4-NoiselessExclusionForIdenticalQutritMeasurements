@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "impossible to obtain",
+      "id": "theorem-12",
+      "lean_fragment": "routEquation38 a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bdbeb81157f6cb39c06022bbe94a888158bbe358",
+  "reading": {
+    "en": {
+      "contribution": "Check that arbitrary states and one common projective postprocessing cannot produce the target.",
+      "credit": "The source statement and experiment are by Rout, Bhattacharya and Horodecki.",
+      "motivation": "Verify the noiseless separation in the original complex-state model.",
+      "statement": "For every complex two-qutrit density matrix, every common rank-one three-outcome projective measurement and every common five-output stochastic postprocessing, the resulting joint probabilities differ from the distribution specified by Equation 38.",
+      "title": "Noiseless exclusion for identical qutrit measurements"
+    },
+    "zh": {
+      "contribution": "核验任意态和两方共用单一投影测量后处理均不能产生目标分布。",
+      "credit": "原文命题与实验由 Rout、Bhattacharya 与 Horodecki 提出。",
+      "motivation": "在原始复量子态模型下验证无噪声分离。",
+      "statement": "对任意复双三能级密度矩阵、两方共用的三结果秩一投影测量和两方共用的五输出随机后处理，所得联合概率均与式（38）给出的分布不同。",
+      "title": "相同三能级测量的无噪声排除命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-141143-CAB4-NoiselessExclusionForIdenticalQutritMeasurements",
+  "review_scope": {
+    "boundary_cases": "All physical states and stochastic maps are allowed, including rank deficient states and zero map entries.",
+    "correspondence": {
+      "conclusion": "All exact Eq. 38 equalities cannot hold jointly.",
+      "correspondence": "The checked trace expansion identifies the output with the normalized latent law. The finite same-map support obstruction then applies.",
+      "definitions": "Eq. 38 is transcribed independently. Physical effects are the stochastic sums of common projections.",
+      "hypotheses": "Use an arbitrary normalized complex two-qutrit density matrix, an arbitrary common rank-one PVM and an arbitrary common stochastic map.",
+      "reviewer": "site-review-pbW4eLMNBc4omUEpVXjEL6j2lf-SGsAXGM4Xae3FRHs",
+      "scope": "The noiseless original source theorem in the single-PVM model.",
+      "source_statement": "Theorem 12 excludes the Eq. 38 singleton in the identical projective-simulable experiment."
+    },
+    "dependencies": "Equation 38, Definition 1 and Equations 39–42. The checked standalone proof includes the latent model bridge.",
+    "domains": "Complex matrices on a three by three bipartite system, with real stochastic coefficients and five output labels.",
+    "nonvacuity": "A computational-basis PVM, any normalized state and any common stochastic map are admissible. The conclusion excludes the designated table.",
+    "preparer": "site-publication-bdbeb81157f6cb39c06022bbe94a888158bbe358",
+    "reviewer": "site-review-pbW4eLMNBc4omUEpVXjEL6j2lf-SGsAXGM4Xae3FRHs",
+    "source_sha256": "16cb36270e35ca476d796b5051e02750d0dced8735fe21f5b81d5588fcd52c95",
+    "target_digest": "bc5b77d4e94ee3418fe4ad25ec8b01e9233213ac88d432840625194fcb60c27b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sumit Rout",
+      "Some Sankar Bhattacharya",
+      "Paweł Horodecki"
+    ],
+    "locator": "Section IV.B.1, Theorem 12, PDF pages 27–28",
+    "path": "README.md",
+    "prior_credit": "Source claims, definitions and experimental data are due to Rout, Bhattacharya and Horodecki.",
+    "revision": "bdbeb81157f6cb39c06022bbe94a888158bbe358",
+    "sha256": "16cb36270e35ca476d796b5051e02750d0dced8735fe21f5b81d5588fcd52c95"
+  },
+  "source_digest": "16cb36270e35ca476d796b5051e02750d0dced8735fe21f5b81d5588fcd52c95",
+  "sources": {
+    "README.md": {
+      "sha256": "16cb36270e35ca476d796b5051e02750d0dced8735fe21f5b81d5588fcd52c95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\ndef routColumnStochastic (s : Fin 5 → Fin 3 → ℝ) : Prop :=\n  (∀ a i, 0 ≤ s a i) ∧ ∀ i, (∑ a : Fin 5, s a i) = 1\n\ndef routLatentLaw (l : Fin 3 → Fin 3 → ℝ) : Prop :=\n  (∀ i j, 0 ≤ l i j) ∧ (∑ i : Fin 3, ∑ j : Fin 3, l i j) = 1\n\ndef routSameMapProbability (s : Fin 5 → Fin 3 → ℝ)\n    (l : Fin 3 → Fin 3 → ℝ) (a b : Fin 5) : ℝ :=\n  ∑ i : Fin 3, ∑ j : Fin 3, s a i * l i j * s b j\n\n/-- The nonnegative diagonal summands and latent diagonal in v2 Eq. (42). -/\ndef routZeroDiagonalClaim : Prop :=\n  ∀ (s : Fin 5 → Fin 3 → ℝ) (l : Fin 3 → Fin 3 → ℝ),\n    routColumnStochastic s →\n    routLatentLaw l →\n    (∀ a, routSameMapProbability s l a a = 0) →\n      (∀ a i j, s a i * l i j * s a j = 0) ∧ (∀ i, l i i = 0)\n\n/-- The independent transcription of arXiv v2 Eq. (38), with denominator 48. -/\ndef routEquation38Numerator : Fin 5 → Fin 5 → ℝ :=\n  ![ ![0, 4, 4, 8, 0],\n     ![4, 0, 2, 1, 1],\n     ![4, 2, 0, 1, 1],\n     ![8, 1, 1, 0, 2],\n     ![0, 1, 1, 2, 0] ]\n\nnoncomputable def routEquation38 (a b : Fin 5) : ℝ :=\n  routEquation38Numerator a b / 48\n\n/-- The exact noiseless exclusion in v2 Theorem 12. -/\ndef routNoiselessExclusion : Prop :=\n  ¬ ∃ (s : Fin 5 → Fin 3 → ℝ) (l : Fin 3 → Fin 3 → ℝ),\n    routColumnStochastic s ∧ routLatentLaw l ∧\n    ∀ a b, routSameMapProbability s l a b = routEquation38 a b\n\nopen scoped Kronecker ComplexOrder\n\nabbrev RoutNoiselessQutrit := Fin 3\nabbrev RoutNoiselessSystem := Fin 3 × Fin 3\n\n/-- V2 Theorem 12 with a common three-outcome rank-one projective measurement. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (rho : Matrix RoutNoiselessSystem RoutNoiselessSystem ℂ),\n    rho.PosSemidef → rho.trace = 1 →\n    ∀ (F : Fin 3 → Matrix RoutNoiselessQutrit RoutNoiselessQutrit ℂ),\n      (∀ i, (F i).PosSemidef) → (∑ i, F i) = 1 →\n      (∀ i, (F i).trace = 1) →\n      (∀ i j, F i * F j = if i = j then F i else 0) →\n      ∀ (s : Fin 5 → Fin 3 → ℝ), routColumnStochastic s →\n        ¬ (∀ a b : Fin 5,\n          (((∑ i, s a i • F i) ⊗ₖ (∑ j, s b j • F j)) * rho).trace.re =\n            routEquation38 a b)\n",
+    "state": "preparing",
+    "target_digest": "bc5b77d4e94ee3418fe4ad25ec8b01e9233213ac88d432840625194fcb60c27b"
+  },
+  "target_id": "proposition"
+}
