@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-141143-CAB4-NoiselessExclusionForIdenticalQutritMeasurements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "bc5b77d4e94ee3418fe4ad25ec8b01e9233213ac88d432840625194fcb60c27b",
+      "source": {
+        "revision": "bdbeb81157f6cb39c06022bbe94a888158bbe358",
+        "path": "README.md",
+        "sha256": "16cb36270e35ca476d796b5051e02750d0dced8735fe21f5b81d5588fcd52c95",
+        "authors": [
+          "Sumit Rout",
+          "Some Sankar Bhattacharya",
+          "Paweł Horodecki"
+        ],
+        "locator": "Section IV.B.1, Theorem 12, PDF pages 27–28",
+        "prior_credit": "Source claims, definitions and experimental data are due to Rout, Bhattacharya and Horodecki."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every complex two-qutrit density matrix, every common rank-one three-outcome projective measurement and every common five-output stochastic postprocessing, the resulting joint probabilities differ from the distribution specified by Equation 38.",
+          "title": "Noiseless exclusion for identical qutrit measurements",
+          "value": "Check that arbitrary states and one common projective postprocessing cannot produce the target."
+        },
+        "zh": {
+          "statement": "对任意复双三能级密度矩阵、两方共用的三结果秩一投影测量和两方共用的五输出随机后处理，所得联合概率均与式（38）给出的分布不同。",
+          "title": "相同三能级测量的无噪声排除命题",
+          "value": "核验任意态和两方共用单一投影测量后处理均不能产生目标分布。"
+        }
+      }
+    }
+  }
 }
